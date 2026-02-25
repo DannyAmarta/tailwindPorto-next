@@ -1,5 +1,106 @@
 "use client";
 import { motion } from "framer-motion";
+import { Swiper, SwiperSlide } from "swiper/react"
+import {Pagination} from "swiper/modules"
+import "swiper/css"
+import "swiper/css/pagination"
+
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+
+const projects = [
+  {
+    id: 1,
+    category: "frontend",
+    title: "LaunchWave Landing Page",
+    description: "React + Tailwind landing page",
+    image: "assets/work/thumb1.png",
+    link: "",
+    github: "",
+    tech: ["React", "Tailwind CSS", "Framer Motion"]
+  },
+  {
+    id: 2,
+    category: "frontend",
+    title: "Nextfolio Portofolio Website",
+    description: "Next.js portofolio site ",
+    image: "assets/work/thumb2.png",
+    link: "",
+    github: "",
+    tech: ["React", "Tailwind CSS", "Shadcn UI"]
+  },
+  {
+    id: 3,
+    category: "fullstack",
+    title: "Authboard Dashboard",
+    description: "Mern app with authentication",
+    image: "assets/work/thumb3.png",
+    link: "",
+    github: "",
+    tech: ["MongoDB", "Express", "React", "Node.js"]
+  },
+  {
+    id: 4,
+    category: "fullstack",
+    title: "Chatsync Platform",
+    description: "Real-time Mern app with chat functionality",
+    image: "assets/work/thumb4.png",
+    link: "",
+    github: "",
+    tech: ["MERN", "Socket.io", "Redux"]
+  },
+  {
+    id: 5,
+    category: "uiux",
+    title: "FlowMobile App Design",
+    description: "Mobile-firs Figma design",
+    image: "assets/work/thumb5.png",
+    link: "",
+    github: "",
+    tech: ["Figma", "Adobe XD"]
+  },
+  {
+    id: 6,
+    category: "uiux",
+    title: "ShopEase Dashboard Redesign",
+    description: "Redesign of e-commerce dashboard",
+    image: "assets/work/thumb1.png",
+    link: "",
+    github: "",
+    tech: ["Figma", "Framer", "Whimsical"]
+  },
+  {
+    id: 7,
+    category: "branding",
+    title: "Brewhaus Brand Identity",
+    description: "A bold and earthy visual identity for a modern coffe brand",
+    image: "assets/work/thumb3.png",
+    link: "",
+    github: "",
+    tech: ["llustrator", "Photoshop", "Figma"]
+  },
+  {
+    id: 8,
+    category: "branding",
+    title: "LunaSkin Luxury Branding",
+    description: "Elegant branding for a premium skincare product line",
+    image: "assets/work/thumb4.png",
+    link: "",
+    github: "",
+    tech: ["llustrator", "Figma", "Canva"]
+  },
+  {
+    id: 9,
+    category: "branding",
+    title: "NovaTach Brand Kit",
+    description: "Full branding kit for a tech startup including logo and brand book",
+    image: "assets/work/thumb1.png",
+    link: "",
+    github: "",
+    tech: ["llustrator", "Figma", "Notion"]
+  },
+]
+
+const categories = ["frontend", "fullstack", "uiux", "branding"]
 
 const Work = () => {
   return (
@@ -9,8 +110,68 @@ const Work = () => {
         opacity: 1,
         transition: {delay:2.4, duration: 0.4, ease: "easeIn"}
     }}
+    className="min-h-screen flex items-center py-24 xl:py-0"
     >
-      work
+      <div className="container mx-auto w-full h-full flex flex-col justify-center">
+        {/* heading */}
+        <h2 className="h2 mb-6 xl:mb-12 max-w-[600px]">
+          My Latest <span className="text-accent">Work</span>
+        </h2>
+        {/* tabs */}
+        <Tabs
+          defaultValue="frontend"
+          className="w-full flex flex-col gap-6 xl:gap-12"
+        >
+          {/* tabs list */}
+          <TabsList className="flex flex-wrap justify-center items-center gap-4 h-full mb-4 xl:mb-0">
+            {/* border-accent juga bisa ni tadi salah ternyata keren hasilnya */}
+            {categories.map((category)=>{
+              return(
+                <TabsTrigger key={category} value={category} className="capitalize border border-white/10 data-[state=active]:bg-accent data-[state=active]:border-accent h-[48px] px-6 rounded-full cursor-pointer">
+                  {category === "uiux" ? "UI UX Design" : category}
+                </TabsTrigger>
+              )
+            })}
+          </TabsList>
+          {/* tabs content */}
+          <div>
+            {categories.map((category)=>{
+              return(
+                <TabsContent key={category} value={category}>
+                  <Swiper>
+                    {projects.filter((project) => project.category === category).map
+                    ((project)=>{
+                      return(
+                        <SwiperSlide key={project.id} className="h-full">
+                          <div className="flex flex-col xl:flex-row gap-8 xl:gap-12">
+                            {/* project info */}
+                            <div className="w-full max-w-[380px] flex flex-col gap-6 xl:gap-8 xl:pt-6 order-2 xl:order-none">
+                              {/* title */}
+                              <h3 className="h3">{project.title}</h3>
+                              {/* tech */}
+                              <div className="xl:mb-4 max-w-[300px] min-h-[130px]">
+                                <p className="mb-4">Technology Used</p>
+                                <ul className="flex flex-wrap gap-4">
+                                  {project.tech.map((item, index)=>{
+                                    return <li key={index} className="flex items-center gap-4 bg-[#a883ff] h-[28px] px-[14px] rounded-full">{item}</li>
+                                  })}
+                                </ul>
+                              </div>
+                            </div>
+                            {/* project image */}
+                            <div className="w-full h-[200px] md:h-[300px] xl:h-[400px] relative bg-pink-50/10 order-1 xl:order-none rounded-lg overflow-hidden">k</div>
+                          </div>
+                        </SwiperSlide>
+                      )
+                    })}
+                  </Swiper>
+                </TabsContent>
+              )
+            })}
+          </div>
+        </Tabs>
+      </div>
+      
     </motion.section>
   )
 }
