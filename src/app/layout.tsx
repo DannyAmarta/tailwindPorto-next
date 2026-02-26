@@ -33,7 +33,7 @@ export default function RootLayout({
               <MainNav/>
             </div>
             <div className="w-full max-w-[1130px] px-[15px] mx-auto">
-              <header>header</header>
+              {/* <header>header</header> */}
               <div>  
                 {children}
               </div>

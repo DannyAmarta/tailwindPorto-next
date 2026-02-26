@@ -4,8 +4,10 @@ import { Swiper, SwiperSlide } from "swiper/react"
 import {Pagination} from "swiper/modules"
 import "swiper/css"
 import "swiper/css/pagination"
-
+import Image from "next/image"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import Link from "next/link";
+import { MdArrowOutward } from "react-icons/md";
 
 const projects = [
   {
@@ -13,7 +15,7 @@ const projects = [
     category: "frontend",
     title: "LaunchWave Landing Page",
     description: "React + Tailwind landing page",
-    image: "assets/work/thumb1.png",
+    image: "/assets/work/thumb1.png",
     link: "",
     github: "",
     tech: ["React", "Tailwind CSS", "Framer Motion"]
@@ -23,7 +25,7 @@ const projects = [
     category: "frontend",
     title: "Nextfolio Portofolio Website",
     description: "Next.js portofolio site ",
-    image: "assets/work/thumb2.png",
+    image: "/assets/work/thumb2.png",
     link: "",
     github: "",
     tech: ["React", "Tailwind CSS", "Shadcn UI"]
@@ -33,7 +35,7 @@ const projects = [
     category: "fullstack",
     title: "Authboard Dashboard",
     description: "Mern app with authentication",
-    image: "assets/work/thumb3.png",
+    image: "/assets/work/thumb3.png",
     link: "",
     github: "",
     tech: ["MongoDB", "Express", "React", "Node.js"]
@@ -43,7 +45,7 @@ const projects = [
     category: "fullstack",
     title: "Chatsync Platform",
     description: "Real-time Mern app with chat functionality",
-    image: "assets/work/thumb4.png",
+    image: "/assets/work/thumb4.png",
     link: "",
     github: "",
     tech: ["MERN", "Socket.io", "Redux"]
@@ -53,7 +55,7 @@ const projects = [
     category: "uiux",
     title: "FlowMobile App Design",
     description: "Mobile-firs Figma design",
-    image: "assets/work/thumb5.png",
+    image: "/assets/work/thumb1.png",
     link: "",
     github: "",
     tech: ["Figma", "Adobe XD"]
@@ -63,7 +65,7 @@ const projects = [
     category: "uiux",
     title: "ShopEase Dashboard Redesign",
     description: "Redesign of e-commerce dashboard",
-    image: "assets/work/thumb1.png",
+    image: "/assets/work/thumb2.png",
     link: "",
     github: "",
     tech: ["Figma", "Framer", "Whimsical"]
@@ -73,7 +75,7 @@ const projects = [
     category: "branding",
     title: "Brewhaus Brand Identity",
     description: "A bold and earthy visual identity for a modern coffe brand",
-    image: "assets/work/thumb3.png",
+    image: "/assets/work/thumb3.png",
     link: "",
     github: "",
     tech: ["llustrator", "Photoshop", "Figma"]
@@ -83,7 +85,7 @@ const projects = [
     category: "branding",
     title: "LunaSkin Luxury Branding",
     description: "Elegant branding for a premium skincare product line",
-    image: "assets/work/thumb4.png",
+    image: "/assets/work/thumb4.png",
     link: "",
     github: "",
     tech: ["llustrator", "Figma", "Canva"]
@@ -93,7 +95,7 @@ const projects = [
     category: "branding",
     title: "NovaTach Brand Kit",
     description: "Full branding kit for a tech startup including logo and brand book",
-    image: "assets/work/thumb1.png",
+    image: "/assets/work/thumb1.png",
     link: "",
     github: "",
     tech: ["llustrator", "Figma", "Notion"]
@@ -134,11 +136,11 @@ const Work = () => {
             })}
           </TabsList>
           {/* tabs content */}
-          <div>
+          <div className="h-[400px] scrollbar scrollbar-thumb-accent scrollbar-track-accent/5 overflow-y-scroll xl:overflow-y-visible">
             {categories.map((category)=>{
               return(
                 <TabsContent key={category} value={category}>
-                  <Swiper>
+                  <Swiper modules={[Pagination]} pagination={{clickable: true, dynamicBullets: true}} className="h-max xl:h-[460px]">
                     {projects.filter((project) => project.category === category).map
                     ((project)=>{
                       return(
@@ -157,9 +159,27 @@ const Work = () => {
                                   })}
                                 </ul>
                               </div>
+                              {/* btns */}
+                              <div className="flex flex-col sm:flex-row gap-4 items-start">
+                                <Link href={project.link}>
+                                  <button className="btn btn-sm btn-accent flex gap-2">
+                                    <MdArrowOutward className="text-xl"/>
+                                    <span>Live Project</span>
+                                  </button>
+                                </Link>
+                                <Link href={project.github}>
+                                  <button className="btn btn-sm btn-white flex gap-2">
+                                    <MdArrowOutward className="text-xl"/>
+                                    <span>Github Repo</span>
+                                  </button>
+                                </Link>
+                                
+                              </div>
                             </div>
                             {/* project image */}
-                            <div className="w-full h-[200px] md:h-[300px] xl:h-[400px] relative bg-pink-50/10 order-1 xl:order-none rounded-lg overflow-hidden">k</div>
+                            <div className="w-full h-[200px] md:h-[300px] xl:h-[400px] relative bg-pink-50/10 order-1 xl:order-none rounded-lg overflow-hidden">
+                              <Image src={project.image} alt={project.image} fill className="object-cover"/>
+                            </div>
                           </div>
                         </SwiperSlide>
                       )
